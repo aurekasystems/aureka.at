@@ -33,8 +33,13 @@ h1 > span { color: #68618b; }
 h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.2; letter-spacing: -.04em; font-weight: 550; margin: 0 0 24px; }
 .about p:not(.eyebrow) { max-width: 620px; color: var(--muted); }
 .products { border-top: 1px solid #17324d26; display: grid; grid-template-columns: 1fr 2fr; gap: 40px; padding-block: 64px 88px; }
-.products .eyebrow { padding-top: 10px; }
-.product { display: flex; justify-content: space-between; align-items: center; gap: 24px; max-width: 620px; padding: 24px 28px; border: 1px solid #17324d26; border-radius: 10px; background: #ffffff8c; text-decoration: none; transition: border-color .2s, background .2s; }
+.products > div { min-width: 0; }
+.products .eyebrow { padding-top: 10px; align-self: start; }
+/* Product cards sit in a row that scrolls sideways once they no longer fit
+   (always on phones). CSS only: scroll snapping, no script. */
+.product-list { display: flex; gap: 16px; margin: 0; padding: 0 0 12px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #17324d40 transparent; }
+.product-list > li { flex: 0 0 min(340px, 86%); display: flex; scroll-snap-align: start; }
+.product { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 24px 28px; border: 1px solid #17324d26; border-radius: 10px; background: #ffffff8c; text-decoration: none; transition: border-color .2s, background .2s; }
 .product:hover { border-color: #17324d59; background: #fff; }
 .product h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; margin: 0 0 4px; }
 .product p { color: var(--muted); margin: 0; }
@@ -47,6 +52,13 @@ h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.2; letter-spacing: -.
    leaves out its first "_", so the release workflow does not replace it. */
 .version:has(a[href$="_SITE_VERSION__"]) { display: none; }
 .footer a:hover { text-decoration: underline; }
+.space-section { border-top: 1px solid #17324d26; display: grid; grid-template-columns: 1fr 2fr; gap: 40px; padding-block: 64px 88px; }
+.space-section .eyebrow { padding-top: 10px; align-self: start; }
+.space-section p:not(.eyebrow) { max-width: 620px; color: var(--muted); }
+.tiers { display: grid; gap: 16px; max-width: 620px; margin: 0; padding: 0; list-style: none; }
+.tiers li { padding: 20px 24px; border: 1px solid #17324d26; border-radius: 10px; background: #ffffff8c; }
+.tiers h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -.02em; margin: 0 0 4px; }
+.tiers p { margin: 0; }
 .legal > * { max-width: 760px; }
 .legal { padding-block: clamp(48px, 7vw, 96px) 88px; }
 .legal h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); margin-bottom: 20px; }
@@ -68,8 +80,8 @@ nav a { font-size: .8rem; }
 .hero { padding-block: 64px 72px; }
 .hero::after { width: 74%; left: auto; right: -6%; top: 48%; opacity: .12; filter: blur(.5px); }
 .intro { font-size: 1rem; }
-.about, .products { grid-template-columns: 1fr; gap: 8px; padding-block: 40px 56px; }
-.product { flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px; }
+.about, .products, .space-section { grid-template-columns: 1fr; gap: 8px; padding-block: 40px 56px; }
+.product { gap: 16px; padding: 20px; }
 .footer { flex-direction: column; gap: 4px; }
 .legal-list { grid-template-columns: 1fr; gap: 0; }
 .legal-list dd { margin-bottom: 10px; }

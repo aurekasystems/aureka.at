@@ -36,6 +36,7 @@ jobs:
               || { echo "::error::$1: expected $2 and '$3'"; echo "$out"; exit 1; }
           }
           expect /products/photos 200 'cache-control: no-cache'
+          expect /products/space 200 'cache-control: no-cache'
           expect /products/photo 404 'cache-control: no-cache'
           expect / 200 'cache-control: no-cache'
           expect /impressum 200 'cache-control: no-cache'
