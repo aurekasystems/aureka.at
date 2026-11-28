@@ -52,13 +52,36 @@ h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.2; letter-spacing: -.
    leaves out its first "_", so the release workflow does not replace it. */
 .version:has(a[href$="_SITE_VERSION__"]) { display: none; }
 .footer a:hover { text-decoration: underline; }
-.space-section { border-top: 1px solid #17324d26; display: grid; grid-template-columns: 1fr 2fr; gap: 40px; padding-block: 64px 88px; }
-.space-section .eyebrow { padding-top: 10px; align-self: start; }
-.space-section p:not(.eyebrow) { max-width: 620px; color: var(--muted); }
+.detail { border-top: 1px solid #17324d26; display: grid; grid-template-columns: 1fr 2fr; gap: 40px; padding-block: 64px 88px; }
+.detail .eyebrow { padding-top: 10px; align-self: start; }
+.detail p:not(.eyebrow) { max-width: 620px; color: var(--muted); }
 .tiers { display: grid; gap: 16px; max-width: 620px; margin: 0; padding: 0; list-style: none; }
 .tiers li { padding: 20px 24px; border: 1px solid #17324d26; border-radius: 10px; background: #ffffff8c; }
-.tiers h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -.02em; margin: 0 0 4px; }
 .tiers p { margin: 0; }
+.tiers h3, .features h3, .audience h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -.02em; margin: 0 0 4px; }
+.features, .audience { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.audience { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.features li, .audience li { padding: 20px 24px; border: 1px solid #17324d26; border-radius: 10px; background: #ffffff8c; }
+.features p, .audience p { margin: 0; }
+/* A short rule in the hero glow colours above each card title. */
+.features li::before, .audience li::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; margin-bottom: 16px; background: linear-gradient(90deg, #6db7e8, #a99ad8 60%, #ef7472); }
+.detail-note { font-size: .85rem; margin-top: 20px; }
+/* A CSS-only photo wall: soft gradient tiles that read as a photo library
+   (sky, sunset, lake, forest ...) without loading any images. */
+.mosaic { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(56px, 7vw, 88px); gap: 8px; margin-top: 36px; grid-auto-flow: dense; }
+.mosaic span { border-radius: 8px; box-shadow: inset 0 0 0 1px #17324d14; }
+.mosaic span:nth-child(1) { grid-column: span 2; grid-row: span 2; background: linear-gradient(170deg, #9fd0ef 0%, #f6c9b8 62%, #ef7472 100%); }
+.mosaic span:nth-child(2) { background: linear-gradient(160deg, #cfe7f6, #6db7e8); }
+.mosaic span:nth-child(3) { grid-column: span 2; background: linear-gradient(180deg, #e9e4f6 0%, #a99ad8 55%, #68618b 100%); }
+.mosaic span:nth-child(4) { background: linear-gradient(200deg, #f7dccf, #ef7472); }
+.mosaic span:nth-child(5) { background: linear-gradient(170deg, #dfeee4, #8fb8a0); }
+.mosaic span:nth-child(6) { grid-column: span 2; background: linear-gradient(180deg, #6db7e8 0%, #2f5f86 70%, #17324d 100%); }
+.mosaic span:nth-child(7) { background: linear-gradient(150deg, #f3e7d2, #d8b98c); }
+.mosaic span:nth-child(8) { background: linear-gradient(190deg, #a99ad8, #17324d); }
+.mosaic span:nth-child(9) { grid-column: span 3; background: linear-gradient(175deg, #cfe7f6 0%, #e9e4f6 45%, #f6c9b8 100%); }
+.mosaic span:nth-child(10) { background: linear-gradient(160deg, #8fb8a0, #2f5f4a); }
+.mosaic span:nth-child(11) { background: linear-gradient(200deg, #f6c9b8, #a99ad8); }
 .legal > * { max-width: 760px; }
 .legal { padding-block: clamp(48px, 7vw, 96px) 88px; }
 .legal h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); margin-bottom: 20px; }
@@ -69,6 +92,7 @@ h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.2; letter-spacing: -.
 .legal-list { display: grid; grid-template-columns: 16rem 1fr; gap: 6px 24px; margin: 0; }
 .legal-list dt { font-weight: 600; }
 .legal-list dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .audience { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
 :root { --wrap: calc(100vw - 40px); }
 .wrap { width: calc(100% - 40px); }
@@ -80,10 +104,14 @@ nav a { font-size: .8rem; }
 .hero { padding-block: 64px 72px; }
 .hero::after { width: 74%; left: auto; right: -6%; top: 48%; opacity: .12; filter: blur(.5px); }
 .intro { font-size: 1rem; }
-.about, .products, .space-section { grid-template-columns: 1fr; gap: 8px; padding-block: 40px 56px; }
+.about, .products, .detail { grid-template-columns: 1fr; gap: 8px; padding-block: 40px 56px; }
 .product { gap: 16px; padding: 20px; }
 .footer { flex-direction: column; gap: 4px; }
 .legal-list { grid-template-columns: 1fr; gap: 0; }
 .legal-list dd { margin-bottom: 10px; }
+.features, .audience { grid-template-columns: 1fr; }
+.mosaic { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 64px; gap: 6px; margin-top: 28px; }
+.mosaic span:nth-child(9) { grid-column: span 2; }
+.mosaic span:nth-child(n+11) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
