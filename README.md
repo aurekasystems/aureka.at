@@ -4,6 +4,10 @@ Small German-language landing page built with plain HTML and CSS.
 For now: no framework, build step, JavaScript, external fonts or runtime
 dependencies.
 
+## URL
+
+https://aureka.at/
+
 ## Structure
 - `public/`: published website files only
 - `compose.yaml`, `compose.override.yaml`, `deploy/`: operation on Blossom
